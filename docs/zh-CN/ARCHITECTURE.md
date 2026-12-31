@@ -55,6 +55,25 @@ React renderer
 - right details/plugins
 - left/right resize
 
+## 5.1 Keybindings
+
+```text
+keybindings.ts
+  -> registry/platform/conflict
+useKeybindings.ts
+  -> window keydown
+KeyboardShortcutsDialog.tsx
+  -> visible shortcut list
+```
+
+Terminal focus:
+
+```text
+Ctrl/Cmd+`
+  -> window event agentra:focus-terminal
+  -> TerminalPanel terminal.focus()
+```
+
 ## 5. Runtime
 
 `OrcaRuntimeService`

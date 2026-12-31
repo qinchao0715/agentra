@@ -223,3 +223,53 @@ WebSocket JSON-RPC, keepalive, reconnect。
 ### PluginManager
 
 manifest list, dynamic import, activate context。
+
+## 5. Keybinding system
+
+### KeybindingCommand
+
+```ts
+type KeybindingCommand =
+  | 'commandPalette'
+  | 'quickOpen'
+  | 'save'
+  | 'openFolder'
+  | 'codeView'
+  | 'workbenchView'
+  | 'sourceControl'
+  | 'worktrees'
+  | 'agent'
+  | 'remote'
+  | 'orchestration'
+  | 'bots'
+  | 'terminalFocus'
+  | 'closeActiveTab'
+  | 'nextTab'
+  | 'previousTab'
+  | 'toggleSidebar'
+  | 'keyboardShortcuts'
+```
+
+### KEYBINDINGS
+
+集中 registry，包含 command、label、keys、macKeys。
+
+### matchesKeybinding
+
+判断 KeyboardEvent 是否匹配。
+
+### keybindingConflicts
+
+检查重复 key。
+
+### useKeybindings
+
+监听 window keydown，调用 command handler。
+
+### KeyboardShortcutsDialog
+
+显示所有快捷键和冲突。
+
+### visible entry
+
+顶部 keyboard icon 和 command palette Keyboard shortcuts。

@@ -85,3 +85,20 @@ plugins/<id>/<entry>
 - server /ws
 - firewall
 - reconnect
+
+## 10. 快捷键不触发
+
+检查：
+
+- Windows/Linux Ctrl
+- macOS Cmd
+- keybinding registry
+- event.preventDefault
+- Electron window shortcut
+- terminal focus
+- command handler
+
+快捷键帮助：
+
+- 顶部 keyboard icon
+- command palette Keyboard shortcuts

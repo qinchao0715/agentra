@@ -3,6 +3,10 @@
 ## Agentra current
 
 - Agentra app name/icon
+- centralized keybinding registry
+- keyboard shortcut visible entry
+- Workbench left/right resize
+- VS Code source control grouping
 - Code/Workbench split
 - Workbench three-column resizable
 - Runtime/RPC

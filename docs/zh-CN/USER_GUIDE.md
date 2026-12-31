@@ -17,13 +17,40 @@ Code 页面负责：
 - source control
 - agent
 
-### 2.1 打开工作区
+### 2.1 快捷键入口
+
+顶部标题栏有键盘图标，点击打开 Keyboard shortcuts。
+
+命令面板也有 Keyboard shortcuts 项。
+
+常用：
+
+- Ctrl/Cmd+Shift+P：命令面板
+- Ctrl/Cmd+P：快速打开
+- Ctrl/Cmd+S：保存
+- Ctrl/Cmd+O：打开文件夹
+- Ctrl/Cmd+1：Code
+- Ctrl/Cmd+2：Workbench
+- Ctrl/Cmd+Shift+G：Source control
+- Ctrl/Cmd+Shift+W：Worktrees
+- Ctrl/Cmd+Shift+A：Agent
+- Ctrl/Cmd+Shift+R：Remote
+- Ctrl/Cmd+Shift+O：Orchestration
+- Ctrl/Cmd+Shift+B：Bots
+- Ctrl/Cmd+`：Terminal focus
+- Ctrl/Cmd+W：关闭当前 tab
+- Ctrl/Cmd+PageDown：下一 tab
+- Ctrl/Cmd+PageUp：上一 tab
+- Ctrl/Cmd+B：toggle sidebar
+- Ctrl/Cmd+K：Keyboard shortcuts
+
+### 2.2 打开工作区
 
 点击顶部 folder icon，选择文件夹。
 
 无 workspace 时，主区域显示 Open folder 卡片。
 
-### 2.2 文件编辑
+### 2.3 文件编辑
 
 - 文件树点击文件打开
 - Monaco 编辑
@@ -31,7 +58,7 @@ Code 页面负责：
 - dirty 状态显示 ●
 - tabs 可关闭
 
-### 2.3 Terminal
+### 2.4 Terminal
 
 Terminal 使用 node-pty + xterm。
 
@@ -41,7 +68,7 @@ Terminal 使用 node-pty + xterm。
 - OSC 8 web link
 - Cascadia Mono font
 
-### 2.4 Agent
+### 2.5 Agent
 
 Agent section：
 
@@ -63,6 +90,8 @@ Workbench 页面是三栏工作台：
 - 右栏：active details/plugins
 
 左右 divider 可拖拽。
+
+左栏 180-420px，右栏 220-480px，中间自动占剩余宽度。
 
 ### 3.1 Worktree
 
@@ -89,6 +118,20 @@ Source control section：
 - Diff
 - Commit
 - Push
+
+VS Code 分组：
+
+- Staged Changes
+- Changes
+- Merge Changes
+
+状态：
+
+- `??` untracked：U，只 stage
+- `M ` staged：只 unstage
+- ` M` unstaged：只 stage
+- `MM` staged+unstaged：stage+unstage
+- `UU` conflict：ours/theirs
 
 Git diff 需要当前 workspace 是 Git repo 根目录。
 

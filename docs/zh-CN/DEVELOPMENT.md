@@ -131,6 +131,28 @@ cd mobile
 npm start
 ```
 
+## 5.1 快捷键开发
+
+快捷键集中在：
+
+```text
+src/renderer/src/keybindings/keybindings.ts
+src/renderer/src/keybindings/useKeybindings.ts
+```
+
+新增快捷键：
+
+1. KeybindingCommand 增加 command
+2. KEYBINDINGS 增加 label/keys/macKeys
+3. useKeybindings handlers 增加 command handler
+4. KeyboardShortcutsDialog 自动显示
+5. 冲突检测检查重复
+
+平台映射：
+
+- Windows/Linux Ctrl
+- macOS Cmd
+
 ## 6. 测试
 
 最小验证：

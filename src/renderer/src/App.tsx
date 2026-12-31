@@ -14,6 +14,7 @@ import {
   File,
   FolderOpen,
   GitBranch,
+  Keyboard,
   ListTodo,
   Monitor,
   Moon,
@@ -50,6 +51,8 @@ import {
 } from './theme/theme'
 import { TerminalPanel } from './components/TerminalPanel'
 import { WorkbenchPage } from './components/WorkbenchPage'
+import { KeyboardShortcutsDialog } from './components/KeyboardShortcutsDialog'
+import { useKeybindings } from './keybindings/useKeybindings'
 
 interface FileEntry {
   name: string
@@ -217,6 +220,8 @@ function App(): React.JSX.Element {
     'files' | 'source-control' | 'worktrees' | 'agent' | 'remote' | 'orchestration' | 'bots'
   >('files')
   const [viewMode, setViewMode] = useState<'code' | 'workbench'>('code')
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [plugins, setPlugins] = useState<
     Array<{
       id: string
@@ -355,21 +360,6 @@ function App(): React.JSX.Element {
       )
     )
   }, [activeTab])
-
-  useEffect(() => {
-    const handler = (event: KeyboardEvent): void => {
-      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'p') {
-        event.preventDefault()
-        setCommandOpen(true)
-      }
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
-        event.preventDefault()
-        void save()
-      }
-    }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [save])
 
   useEffect(() => {
     if (!resizingExplorer && !resizingTerminal) return
@@ -1087,6 +1077,67 @@ function App(): React.JSX.Element {
     setTheme(mode)
   }
 
+  const cycleTab = (delta: number): void => {
+    if (tabs.length === 0) return
+    const currentIndex = tabs.findIndex((tab) => tab.path === activePath)
+    const index =
+      currentIndex === -1
+        ? 0
+        : (currentIndex + delta + tabs.length) % tabs.length
+    setActivePath(tabs[index].path)
+  }
+
+  useKeybindings({
+    commandPalette: () => setCommandOpen(true),
+    quickOpen: () => {
+      setQuickOpenQuery('')
+      setCommandOpen(true)
+    },
+    save: () => void save(),
+    openFolder: () => void openDirectory(),
+    codeView: () => setViewMode('code'),
+    workbenchView: () => setViewMode('workbench'),
+    sourceControl: () => {
+      setViewMode('code')
+      setSidebarView('source-control')
+      setSidebarCollapsed(false)
+    },
+    worktrees: () => {
+      setViewMode('code')
+      setSidebarView('worktrees')
+      setSidebarCollapsed(false)
+    },
+    agent: () => {
+      setViewMode('code')
+      setSidebarView('agent')
+      setSidebarCollapsed(false)
+    },
+    remote: () => {
+      setViewMode('code')
+      setSidebarView('remote')
+      setSidebarCollapsed(false)
+    },
+    orchestration: () => {
+      setViewMode('code')
+      setSidebarView('orchestration')
+      setSidebarCollapsed(false)
+    },
+    bots: () => {
+      setViewMode('code')
+      setSidebarView('bots')
+      setSidebarCollapsed(false)
+    },
+    terminalFocus: () =>
+      window.dispatchEvent(new Event('agentra:focus-terminal')),
+    closeActiveTab: () => {
+      if (activePath) closeTab(activePath)
+    },
+    nextTab: () => cycleTab(1),
+    previousTab: () => cycleTab(-1),
+    toggleSidebar: () => setSidebarCollapsed((value) => !value),
+    keyboardShortcuts: () => setShortcutsOpen(true)
+  })
+
   const selectSidebarView = (
     view:
       | 'files'
@@ -1132,6 +1183,19 @@ function App(): React.JSX.Element {
           <Button variant="ghost" size="icon" onClick={() => setCommandOpen(true)}>
             <Command size={16} />
           </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Keyboard shortcuts"
+                onClick={() => setShortcutsOpen(true)}
+              >
+                <Keyboard size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Keyboard shortcuts</TooltipContent>
+          </Tooltip>
           <div className="ml-2 flex items-center gap-1 border-l border-border pl-2">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -1178,6 +1242,8 @@ function App(): React.JSX.Element {
         <div className="flex min-h-0 flex-1">
           {viewMode === 'code' ? (
             <>
+          {!sidebarCollapsed && (
+          <>
           <aside
             ref={activityRef}
             className="flex w-12 flex-col items-center gap-1 border-r border-border py-1"
@@ -1822,6 +1888,8 @@ function App(): React.JSX.Element {
             className="w-1 shrink-0 cursor-col-resize bg-transparent hover:bg-accent"
             onPointerDown={() => setResizingExplorer(true)}
           />
+          </>
+          )}
           <main ref={mainRef} className="flex min-w-0 flex-1 flex-col">
             <div className="flex h-9 border-b border-border">
               {tabs.map((tab) => (
@@ -1940,6 +2008,13 @@ function App(): React.JSX.Element {
               Save active file
               <CommandShortcut>Ctrl+S</CommandShortcut>
             </CommandItem>
+            <CommandItem onSelect={() => {
+              setCommandOpen(false)
+              setShortcutsOpen(true)
+            }}>
+              Keyboard shortcuts
+              <CommandShortcut>Ctrl+K</CommandShortcut>
+            </CommandItem>
           </CommandGroup>
           <CommandGroup heading="Files">
             {quickOpenResults.map((path) => (
@@ -1956,6 +2031,10 @@ function App(): React.JSX.Element {
           </CommandGroup>
         </CommandList>
       </CommandDialog>
+      <KeyboardShortcutsDialog
+        open={shortcutsOpen}
+        onOpenChange={setShortcutsOpen}
+      />
     </TooltipProvider>
   )
 }

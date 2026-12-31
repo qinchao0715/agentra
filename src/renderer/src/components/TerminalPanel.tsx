@@ -84,6 +84,8 @@ export function TerminalPanel({
     const unsubscribe = window.api.onTerminalData((id, data) => {
       if (id === terminalIdRef.current) terminal.write(data)
     })
+    const focusHandler = (): void => terminal.focus()
+    window.addEventListener('agentra:focus-terminal', focusHandler)
 
     terminal.onData((data) => {
       const id = terminalIdRef.current
@@ -121,6 +123,7 @@ export function TerminalPanel({
     return () => {
       disposed = true
       unsubscribe()
+      window.removeEventListener('agentra:focus-terminal', focusHandler)
       observer.disconnect()
       linkProvider.dispose()
       const id = terminalIdRef.current
