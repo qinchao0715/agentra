@@ -70,6 +70,29 @@
   --color-ring: var(--ring);
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.708 0 0 / 35%) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: oklch(0.708 0 0 / 35%);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.708 0 0 / 55%);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
